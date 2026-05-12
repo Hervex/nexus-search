@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: nexus-search
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn nexus.api.app:app --host 0.0.0.0 --port $PORT
+    envVars:
+      - key: SECRET_KEY
+        generateValue: true
+      - key: DATABASE_URL
+        value: sqlite:///./nexus.db
+      - key: AI_PROVIDER
+        value: ollama
+      - key: PYTHON_VERSION
+        value: 3.12.0

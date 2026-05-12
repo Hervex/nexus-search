@@ -1,0 +1,17 @@
+services:
+  web:
+    build: .
+    ports:
+      - "8000:8000"
+    volumes:
+      - nexus-data:/app/data
+    environment:
+      - DATABASE_URL=sqlite:///./data/nexus.db
+      - SECRET_KEY=${SECRET_KEY:-change-me-in-production}
+      - AI_PROVIDER=${AI_PROVIDER:-ollama}
+      - OLLAMA_URL=${OLLAMA_URL:-http://host.docker.internal:11434}
+      - OPENAI_API_KEY=${OPENAI_API_KEY:-}
+    restart: unless-stopped
+
+volumes:
+  nexus-data:
